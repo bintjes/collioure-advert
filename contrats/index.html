@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contrats Collioure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, précis, administratif mais chaleureux — un outil de loueur.
+   IDEA: un bureau de location : fiche client à gauche, le contrat papier posé sur la mer à droite.
+   PICTURE: la feuille A4 du contrat, en direct, sur un fond bleu Méditerranée.
+   COLOUR/TYPE: blanc, bleu mer profond #0f3d66, accent orange fauve #e0612b ; Manrope pour l'outil, Source Serif 4 pour le contrat.
+   LAYOUT: titre sobre, puis grille formulaire | aperçu ; empilé sous 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c141c);--ink:light-dark(#14202b,#e6edf3);--mut:light-dark(#5b6875,#9aa8b5);--line:light-dark(#dfe4ea,#26323e);--field:light-dark(#fff,#121d28);--sea:#0f3d66;--sea2:light-dark(#0f3d66,#0a2a47);--acc:#e0612b;--ok:#1f7a4d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{padding:22px max(4vw,16px) 18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+header p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+.form{padding:20px max(2.5vw,16px) 40px;border-right:1px solid var(--line)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:800;font-size:18px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;font:16px Manrope,sans-serif;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);min-height:44px}
+textarea{min-height:64px;resize:vertical}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin-top:10px}.chk input{width:22px;min-height:22px}
+details{border:1px solid var(--line);border-radius:12px;padding:4px 14px 12px;margin-top:6px}
+summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.sum{background:light-dark(#f6f1ea,#16222e);border-radius:12px;padding:12px 14px;font-size:14px;margin:4px 0 22px}
+.sum div{display:flex;justify-content:space-between;gap:10px}.sum b{white-space:nowrap}
+.sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-size:16px}
+.warn{background:#fff3e0;color:#7a3b00;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:16px}
+.msg{font-size:14px;min-height:1.4em;color:var(--mut);margin-top:6px}
+.hist{list-style:none;padding:0;margin:6px 0 0;font-size:14px}.hist li{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.hist button{min-height:36px;padding:0 10px;font-size:13px}
+.view{background:var(--sea2);padding:clamp(16px,3vw,40px)}
+.paper{background:#fff;color:#1a1a1a;max-width:800px;margin:0 auto;padding:44px 52px;box-shadow:0 20px 50px rgba(0,0,0,.35);font:14px/1.5 "Source Serif 4",Georgia,serif}
+.paper h2{font:700 24px/1.15 "Source Serif 4",serif;margin:0;color:#0f3d66}
+.paper .ref{color:#555;font-size:12.5px;margin-top:4px}
+.paper h3{font:700 14.5px/1.3 "Source Serif 4",serif;color:#0f3d66;margin:18px 0 4px;padding-top:6px;border-top:1px solid #e3e3e3}
+.paper p{margin:4px 0}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 6px}
+.parties div{border:1px solid #d8dde3;border-radius:6px;padding:10px 12px}
+.parties small{display:block;font:700 11px Manrope,sans-serif;color:#e0612b;letter-spacing:.02em;margin-bottom:2px}
+.paper table{width:100%;border-collapse:collapse;margin:6px 0}
+.paper td{padding:4px 0;border-bottom:1px solid #eee;vertical-align:top}.paper td.n{text-align:right;white-space:nowrap}
+.paper tr.t td{font-weight:700;border-bottom:2px solid #0f3d66}
+.paper ul{margin:4px 0;padding-left:18px}
+.miss{background:#ffe9a8;padding:0 3px;border-radius:3px}
+.pdf .miss{background:none;border-bottom:1px dotted #999}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;break-inside:avoid}
+.sig div{border:1px solid #d8dde3;border-radius:6px;padding:10px 12px;min-height:130px}
+.foot{font-size:11.5px;color:#666;margin-top:16px}
+#pdfhost{position:fixed;left:-10000px;top:0;width:720px}
+#pdfhost .paper{box-shadow:none;padding:0;max-width:none;font-size:12.5px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.form{border-right:0}}
+@media(max-width:600px){.paper{padding:24px 18px}.parties,.sig{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Contrats de location — Collioure</h1><p>Résidence les Roches Bleues — saisissez le client et les dates, le contrat se remplit à droite.</p></div>
+  <div class="acts">
+    <button id="bNew" type="button">Nouveau client</button>
+    <button id="bMail" type="button">Copier l'e-mail d'envoi</button>
+    <button id="bPdf" class="pri" type="button">Télécharger le PDF</button>
+  </div>
+</header>
+<div class="grid">
+<form class="form" id="f" autocomplete="off">
+  <div class="warn" id="warn" hidden></div>
+  <fieldset>
+    <legend>Client</legend>
+    <div class="row"><div><label for="c_civ">Civilité</label><select id="c_civ"><option value="M.">M.</option><option value="Mme">Mme</option><option value="">—</option></select></div><div><label for="c_prenom">Prénom</label><input id="c_prenom"></div></div>
+    <label for="c_nom">Nom</label><input id="c_nom">
+    <label for="c_adresse">Adresse postale</label><textarea id="c_adresse" rows="2"></textarea>
+    <div class="row"><div><label for="c_email">E-mail</label><input id="c_email" type="email"></div><div><label for="c_tel">Téléphone</label><input id="c_tel" type="tel"></div></div>
+  </fieldset>
+  <fieldset>
+    <legend>Réservation</legend>
+    <div class="row"><div><label for="c_arr">Arrivée</label><input id="c_arr" type="date"></div><div><label for="c_dep">Départ</label><input id="c_dep" type="date"></div></div>
+    <div class="row"><div><label for="c_adultes">Adultes (18 ans et +)</label><input id="c_adultes" type="number" min="1" value="2"></div><div><label for="c_enfants">Enfants</label><input id="c_enfants" type="number" min="0" value="0"></div></div>
+    <label for="c_montant">Montant de la location (€)</label><input id="c_montant" type="number" min="0" step="0.01" inputmode="decimal">
+    <div class="msg" id="autoMsg"></div>
+  </fieldset>
+  <div class="sum" id="sum"></div>
+  <details id="det">
+    <summary>Le logement et vos conditions</summary>
+    <label for="s_bnom">Bailleur</label><input id="s_bnom">
+    <label for="s_badr">Adresse du bailleur</label><textarea id="s_badr" rows="2"></textarea>
+    <div class="row"><div><label for="s_btel">Téléphone</label><input id="s_btel"></div><div><label for="s_bmail">E-mail</label><input id="s_bmail"></div></div>
+    <label for="s_ladr">Adresse du logement</label><textarea id="s_ladr" rows="2"></textarea>
+    <label for="s_ldesc">Description (type, pièces, surface)</label><input id="s_ldesc">
+    <div class="row"><div><label for="s_lcap">Capacité maximale</label><input id="s_lcap" type="number" min="1"></div><div><label for="s_lclass">Classement</label><input id="s_lclass"></div></div>
+    <label for="s_lenr">N° d'enregistrement (mairie)</label><input id="s_lenr">
+    <label for="s_nuit">Prix par nuit (€, optionnel — calcule le montant)</label><input id="s_nuit" type="number" min="0" step="0.01">
+    <div class="row"><div><label for="s_taxemode">Taxe de séjour</label><select id="s_taxemode"><option value="sus">En plus du prix</option><option value="comprise">Comprise dans le prix</option></select></div><div><label for="s_taxe">Si en plus : €/adulte/nuit</label><input id="s_taxe" type="number" min="0" step="0.01"></div></div>
+    <div class="row"><div><label for="s_menmode">Ménage de fin de séjour</label><select id="s_menmode"><option value="compris">Compris dans le prix</option><option value="facture">Forfait facturé en plus</option><option value="locataire">Fait par le locataire</option></select></div><div><label for="s_men">Forfait ménage (€)</label><input id="s_men" type="number" min="0" step="1"></div></div>
+    <div class="row"><div><label for="s_type">Somme à la réservation</label><select id="s_type"><option value="acompte">Acompte</option><option value="arrhes">Arrhes</option></select></div><div><label for="s_caution">Dépôt de garantie (€, 0 = aucun)</label><input id="s_caution" type="number" min="0" step="1"></div></div>
+    <div class="row"><div><label for="s_pct">Montant (% du loyer)</label><input id="s_pct" type="number" min="0" max="100"></div><div><label for="s_solde">Solde dû (jours avant)</label><input id="s_solde" type="number" min="0"></div></div>
+    <div class="row"><div><label for="s_harr">Arrivée à partir de</label><input id="s_harr" type="time"></div><div><label for="s_hdep">Départ avant</label><input id="s_hdep" type="time"></div></div>
+    <label for="s_pay">Moyens de paiement acceptés</label><input id="s_pay">
+    <div class="row"><div><label for="s_lingeprix">Location linge sur place (€/pers.)</label><input id="s_lingeprix" type="number" min="0" step="1"></div><div><label for="s_lieu">Contrat fait à</label><input id="s_lieu"></div></div>
+    <label class="chk"><input type="checkbox" id="s_linge"> Linge de maison fourni</label>
+    <label class="chk"><input type="checkbox" id="s_anim"> Animaux acceptés</label>
+    <label class="chk"><input type="checkbox" id="s_fum"> Fumer autorisé à l'intérieur</label>
+    <div class="msg">Ces réglages restent enregistrés dans ce navigateur.</div>
+  </details>
+  <fieldset style="margin-top:22px"><legend>Contrats générés</legend><ul class="hist" id="hist"></ul></fieldset>
+  <div class="msg" id="msg" role="status"></div>
+</form>
+<section class="view" aria-label="Aperçu du contrat"><article class="paper" id="paper"></article></section>
+</div>
+<div id="pdfhost" aria-hidden="true"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DEF={bnom:"M. Benjamin PETIT",badr:"15 rue Valentin Couturier\n69004 Lyon",btel:"06 16 10 87 69",bmail:"bintjes@gmail.com",ladr:"Appartement 109, bâtiment C, Résidence les Roches Bleues\n32 route de Port-Vendres, 66190 Collioure",ldesc:"T1 de 25 m² avec terrasse, vue partielle sur mer et plage : séjour/cuisine avec canapé clic-clac, une chambre avec un lit 140×190, une salle de bain et des toilettes séparées",lcap:"4",lclass:"Meublé de tourisme classé 1 étoile",lenr:"",nuit:"60",taxemode:"sus",taxe:"1.15",menmode:"compris",men:"",caution:"0",type:"acompte",pct:"20",solde:"30",harr:"16:00",hdep:"10:00",pay:"chèque ou virement bancaire",lingeprix:"25",lieu:"Lyon",linge:false,anim:false,fum:false};
+const SK=Object.keys(DEF),CK=["civ","prenom","nom","adresse","email","tel","arr","dep","adultes","enfants","montant"];
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S=Object.assign({},DEF,ld("col.settings3",{})),C=ld("col.draft2",{civ:"M.",adultes:"2",enfants:"0"}),H=ld("col.history",[]),manual=!!C.manual;
+const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const or=(v,lab)=>String(v??"").trim()?esc(v).replace(/\n/g,"<br>"):`<span class="miss">${esc(lab)}</span>`;
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:0};
+const eur=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fd=(d,w)=>d?d.toLocaleDateString("fr-FR",w?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{day:"numeric",month:"long",year:"numeric"}):"";
+const hh=t=>t?t.replace(":","h").replace(/h00$/,"h"):"";
+function fill(){for(const k of SK){const el=$("s_"+k);if(el.type==="checkbox")el.checked=!!S[k];else el.value=S[k]??""}for(const k of CK)$("c_"+k).value=C[k]??""}
+function read(){for(const k of SK){const el=$("s_"+k);S[k]=el.type==="checkbox"?el.checked:el.value}for(const k of CK)C[k]=$("c_"+k).value;C.manual=manual;sv("col.settings3",S);sv("col.draft2",C)}
+function calc(){
+  const a=pd(C.arr),d=pd(C.dep),n=a&&d?Math.round((d-a)/864e5):0,ad=Math.max(0,parseInt(C.adultes)||0);
+  const loyer=num(C.montant),men=S.menmode==="facture"?num(S.men):0,tx=S.taxemode==="sus"?num(S.taxe)*ad*Math.max(n,0):0,tot=loyer+men+tx;
+  const res=Math.round(loyer*num(S.pct))/100,today=new Date();today.setHours(0,0,0,0);
+  const lim=new Date(today.getTime()+7*864e5),sd=a?new Date(a.getTime()-num(S.solde)*864e5):null,all=!sd||sd<=lim;
+  const ref="CONTRAT_LOCATION_"+(C.arr||"date")+"_"+((C.civ==="Mme"?"MME":C.civ?"MR":"")+(C.nom||"CLIENT").normalize("NFD").replace(/[^A-Za-z]/g,"")).toUpperCase();
+  return{a,d,n,ad,loyer,men,tx,tot,res,lim,sd,all,ref,today}
+}
+function contract(k){
+  const acompte=S.type!=="arrhes",t=acompte?"acompte":"arrhes",T=acompte?"Acompte":"Arrhes",cap=num(S.lcap)||0,enf=parseInt(C.enfants)||0,occ=k.ad+enf;
+  const nbr=k.n>0?`${k.n} nuitée${k.n>1?"s":""}`:`<span class="miss">dates</span>`;
+  const loc=or(((C.civ?C.civ+" ":"")+(C.prenom||"")+" "+(C.nom||"").toUpperCase()).trim(),"Prénom NOM");
+  const taxeL=S.taxemode==="sus"?`<tr><td>Taxe de séjour de la commune de Collioure : ${esc(String(S.taxe).replace(".",","))} € × ${k.ad} adulte(s) × ${k.n} nuit(s)<br><small>Taxes additionnelles départementale et régionale incluses ; les mineurs sont exonérés.</small></td><td class="n">${eur(k.tx)}</td></tr>`:`<tr><td>Taxe de séjour de la commune de Collioure</td><td class="n">comprise</td></tr>`;
+  const menL=S.menmode==="facture"?`<tr><td>Forfait ménage de fin de séjour</td><td class="n">${eur(k.men)}</td></tr>`:S.menmode==="compris"?`<tr><td>Ménage de fin de séjour (non négociable)</td><td class="n">compris</td></tr>`:"";
+  return `<h2>Contrat de location saisonnière</h2>
+<div class="ref">Entre les soussignés · ${esc(k.ref)}</div>
+<div class="parties"><div><small>Bailleur (propriétaire)</small><b>${or(S.bnom,"Nom du bailleur")}</b><br>${or(S.badr,"Adresse")}<br>Tél. : ${or(S.btel,"Téléphone")}<br>E-mail : ${or(S.bmail,"E-mail")}</div>
+<div><small>Locataire</small><b>${loc}</b><br>${or(C.adresse,"Adresse du client")}<br>Tél. : ${or(C.tel,"Téléphone")}<br>E-mail : ${or(C.email,"E-mail")}</div></div>
+<h3>Objet du contrat</h3>
+<p>Le bailleur loue au locataire, pour un séjour de vacances, le logement meublé suivant :<br><b>${or(S.ladr,"Adresse du logement")}</b></p>
+<p><b>Caractéristiques :</b> ${or(S.ldesc,"Description")}.${S.lcap?` Capacité maximale : ${esc(S.lcap)} personnes.`:""}${S.lclass?` ${esc(S.lclass)}.`:""}${S.lenr?` N° d'enregistrement : ${esc(S.lenr)}.`:""}</p>
+<p>Cette location saisonnière est régie par le Code du tourisme et le Code civil. Le logement ne constitue pas la résidence principale du locataire, qui ne peut prétendre à aucun maintien dans les lieux à la fin du séjour.</p>
+<h3>Période de location</h3>
+<p>Du <b>${or(fd(k.a,1),"date d'arrivée")}</b> à partir de ${esc(hh(S.harr))} au <b>${or(fd(k.d,1),"date de départ")}</b> avant ${esc(hh(S.hdep))}, soit ${nbr}. L'heure d'arrivée est à convenir entre les parties.</p>
+<p>Nombre de personnes pour le séjour : <b>${occ}</b>${enf?` (${k.ad} adulte(s), ${enf} enfant(s))`:""}.${cap&&occ>cap?` <span class="miss">Dépasse la capacité maximale (${cap})</span>`:""}</p>
+<h3>Prix et paiement</h3>
+<table><tr><td>Prix de la location (${nbr}), toutes charges comprises</td><td class="n">${k.loyer?eur(k.loyer):'<span class="miss">montant</span>'}</td></tr>${menL}${taxeL}<tr class="t"><td>Prix total du séjour</td><td class="n">${eur(k.tot)}</td></tr></table>
+${k.all?`<p>La réservation étant faite moins de ${esc(S.solde)} jours avant l'arrivée, le prix total de <b>${eur(k.tot)}</b> est à verser par ${or(S.pay,"moyen de paiement")} avant le <b>${fd(k.lim)}</b>.</p>`:`<p><b>${T} :</b> ${esc(S.pct)} % du prix de la location, soit <b>${eur(k.res)}</b>, à verser par ${or(S.pay,"moyen de paiement")} avant le ${fd(k.lim)}, avec le contrat signé.<br><b>Solde :</b> <b>${eur(k.tot-k.res)}</b>, taxe de séjour comprise, à verser par ${or(S.pay,"moyen de paiement")} au plus tard le <b>${fd(k.sd)}</b> (${esc(S.solde)} jours avant le début de la location).</p>`}
+<p>La réservation n'est confirmée qu'à réception du contrat signé et du versement ${k.all?"du prix total":acompte?"de l'acompte":"des arrhes"}. Sans réception dans ce délai, le bailleur peut de nouveau proposer le logement à la location.</p>
+<h3>Annulation</h3>
+${acompte?`<p>L'acompte engage les deux parties. En cas d'annulation par le locataire, l'acompte reste acquis au bailleur ; si l'annulation a lieu moins de ${esc(S.solde)} jours avant l'arrivée, le prix total reste dû. Les sommes versées, hors acompte, sont toutefois remboursées si le logement est reloué pour la même période. En cas d'annulation par le bailleur, toutes les sommes versées sont remboursées.</p>`:`<p>Les sommes versées à la réservation sont des arrhes : le locataire peut renoncer au séjour en les abandonnant, le bailleur peut se dédire en remboursant le double. Si le locataire annule après le paiement du solde, le solde n'est remboursé que si le logement est reloué pour la même période.</p>`}
+<p>Un séjour écourté ou une arrivée tardive ne donnent lieu à aucun remboursement. Il est conseillé au locataire de souscrire une assurance annulation.</p>
+<h3>Conditions du séjour</h3>
+<ul>${S.menmode==="compris"?"<li>Le ménage de sortie est compris dans le prix et n'est pas négociable. Le logement doit néanmoins être rendu rangé, vaisselle faite et poubelles vidées.</li>":S.menmode==="locataire"?`<li>Le ménage de fin de séjour est à la charge du locataire.${num(S.men)?` À défaut, un forfait de ${eur(num(S.men))} lui sera facturé.`:""}</li>`:""}
+${S.linge?"<li>Le linge de maison (draps, serviettes) est fourni.</li>":`<li>Le linge de maison (draps, serviettes) n'est pas compris dans la location.${num(S.lingeprix)?` Possibilité d'en louer sur place : ${num(S.lingeprix)} € par personne.`:""}</li>`}
+<li>Un inventaire et un état des lieux sont faits à l'arrivée et au départ. Le locataire a 24 heures après son arrivée pour signaler par écrit (SMS ou e-mail, avec photos) toute anomalie ; à défaut, le logement est réputé en bon état et l'inventaire complet.</li>
+<li>Le locataire utilise le logement de façon paisible et respecte le règlement de la résidence et la tranquillité des voisins. Il ne peut ni sous-louer ni dépasser le nombre de personnes prévu.</li>
+<li>${S.anim?"Les animaux sont acceptés.":"Les animaux ne sont pas acceptés."}${S.fum?"":" Il est interdit de fumer à l'intérieur du logement."}</li>
+<li>Le locataire est responsable des dégradations et pertes survenues pendant le séjour et s'engage à les signaler et à les rembourser sur présentation de justificatifs. Il doit être assuré pour les risques locatifs (option villégiature de son assurance habitation).</li>
+${num(S.caution)?`<li>Un dépôt de garantie de ${eur(num(S.caution))} est remis à l'arrivée et restitué au plus tard 30 jours après le départ, déduction faite des dégradations justifiées.</li>`:""}</ul>
+<p style="margin-top:20px">Contrat établi à ${or(S.lieu,"lieu")} le ${fd(k.today)} et signé électroniquement par les deux parties.</p>
+<div class="sig"><div><b>Le propriétaire</b></div><div><b>Le locataire</b></div></div>`;
+}
+function missing(){const m=[];if(!C.prenom||!C.nom)m.push("nom du client");if(!C.email)m.push("e-mail");if(!C.tel)m.push("téléphone");if(!C.adresse)m.push("adresse du client");if(!C.arr||!C.dep)m.push("dates");if(!num(C.montant))m.push("montant");if(!S.ladr.trim())m.push("adresse du logement (réglages)");return m}
+function render(){
+  if(!manual&&num(S.nuit)){const k0=calc();if(k0.n>0)C.montant=(k0.n*num(S.nuit)).toFixed(2),$("c_montant").value=C.montant}
+  $("autoMsg").textContent=num(S.nuit)?(manual?"Montant saisi à la main.":`Calculé : nuits × ${num(S.nuit)} €. Modifiez-le si besoin.`):"";
+  const k=calc();
+  $("paper").innerHTML=contract(k);
+  $("sum").innerHTML=`<div><span>${k.n>0?k.n+" nuit"+(k.n>1?"s":""):"Dates à saisir"}</span><b>${k.loyer?eur(k.loyer):"—"}</b></div>${k.men?`<div><span>Ménage</span><b>${eur(k.men)}</b></div>`:""}${k.tx?`<div><span>Taxe de séjour</span><b>${eur(k.tx)}</b></div>`:""}<div class="tot"><span>Total</span><b>${eur(k.tot)}</b></div><div><span>${k.all?"À payer à la réservation":(S.type==="arrhes"?"Arrhes":"Acompte")+" ("+esc(S.pct)+" %)"}</span><b>${eur(k.all?k.tot:k.res)}</b></div>`;
+  if(k.n<0)$("sum").insertAdjacentHTML("afterbegin",'<div style="color:#b3261e">Le départ est avant l\'arrivée.</div>');
+  $("warn").hidden=!!S.ladr.trim();$("warn").textContent="Complétez l'adresse du logement dans « Le logement et vos conditions ».";
+}
+function renderHist(){$("hist").innerHTML=H.length?H.map((h,i)=>`<li><span>${esc(h.C.prenom)} ${esc(h.C.nom)} · ${esc(fd(pd(h.C.arr)))}</span><button type="button" data-i="${i}">Rouvrir</button></li>`).join(""):'<li><span style="color:var(--mut)">Aucun pour l\'instant.</span></li>'}
+const msg=t=>{$("msg").textContent=t;$("msg").scrollIntoView({block:"nearest"})};
+$("f").addEventListener("input",e=>{if(e.target.id==="c_montant")manual=e.target.value!=="";if(e.target.id==="s_nuit")manual=false;read();render()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("hist").addEventListener("click",e=>{const i=e.target.dataset.i;if(i==null)return;C=Object.assign({},H[i].C);manual=true;fill();read();render();msg("Contrat rechargé.")});
+$("bNew").addEventListener("click",()=>{C={civ:"M.",adultes:"2",enfants:"0"};manual=false;fill();read();render();$("c_prenom").focus()});
+$("bMail").addEventListener("click",async()=>{const k=calc(),t=S.type==="arrhes"?"des arrhes":"de l'acompte";
+  const txt=`Objet : Contrat de location – Collioure du ${fd(k.a)} au ${fd(k.d)}\n\nBonjour ${(C.civ==="Mme"?"Madame ":C.civ?"Monsieur ":"")+(C.nom||"")},\n\nMerci pour votre réservation. Vous trouverez ci-joint le contrat de location pour votre séjour à Collioure du ${fd(k.a,1)} (à partir de ${hh(S.harr)}) au ${fd(k.d,1)} (départ avant ${hh(S.hdep)}).\n\nPour confirmer la réservation, merci de signer le contrat (vous allez recevoir un lien de signature électronique) et d'effectuer le versement ${k.all?"du séjour, soit "+eur(k.tot):t+", soit "+eur(k.res)}, avant le ${fd(k.lim)}.${k.all?"":" Le solde de "+eur(k.tot-k.res)+" sera à régler avant le "+fd(k.sd)+"."}\n\nRèglement par ${S.pay}. ${num(S.caution)?"Le dépôt de garantie de "+eur(num(S.caution))+" sera à remettre à l'arrivée.":""}${S.linge?"":" Le linge de maison (draps, serviettes) n'est pas fourni"+(num(S.lingeprix)?" : vous pouvez apporter le vôtre ou le louer sur place ("+num(S.lingeprix)+" € par personne).":", pensez à apporter le vôtre.")}\n\nÀ très bientôt,\n${S.bnom}\n${S.btel}`;
+  try{await navigator.clipboard.writeText(txt);msg(`E-mail copié pour ${C.email||"le client"}.`)}catch(e){msg("Copie refusée par le navigateur.")}});
+let dl=null,lib=null;
+(async()=>{try{dl=window.claude?await window.claude.use("downloads"):null}catch(e){dl=null}})();
+const loadLib=()=>lib||(lib=new Promise((ok,ko)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";s.onload=ok;s.onerror=()=>{lib=null;ko()};document.head.appendChild(s)}));
+$("bPdf").addEventListener("click",async()=>{
+  const m=missing();if(m.length)msg("À compléter : "+m.join(", ")+". Le PDF est généré quand même.");
+  if(!dl&&window.claude){try{dl=await window.claude.use("downloads")}catch(e){}}
+  const b=$("bPdf");b.disabled=true;b.textContent="Préparation…";
+  try{await loadLib();const k=calc(),host=$("pdfhost");host.innerHTML=`<div class="paper pdf">${contract(k)}</div>`;
+    const blob=await html2pdf().set({margin:[12,13,14,13],image:{type:"jpeg",quality:.95},html2canvas:{scale:2,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4"},pagebreak:{mode:["css","legacy"],avoid:["p","li","tr","h3",".sig",".parties"]}}).from(host.firstElementChild).outputPdf("blob");
+    host.innerHTML="";const name=`${k.ref}.pdf`;
+    if(dl)await dl.save({filename:name,data:blob});
+    else{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+    H=[{C:Object.assign({},C),at:Date.now()},...H.filter(h=>!(h.C.nom===C.nom&&h.C.arr===C.arr))].slice(0,20);sv("col.history",H);renderHist();msg(`« ${name} » téléchargé.`);
+  }catch(e){msg(e&&e.code==="declined"?"Téléchargement annulé.":"Échec de la génération du PDF ("+(e&&(e.code||e.message)||"erreur")+").")}
+  finally{b.disabled=false;b.textContent="Télécharger le PDF"}});
+fill();render();renderHist();
+}
+</script>
+</body>
+</html>
