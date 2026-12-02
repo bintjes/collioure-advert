@@ -125,11 +125,11 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
 <script>
 {
 const $=id=>document.getElementById(id);
-const DEF={bnom:"M. Benjamin PETIT",badr:"15 rue Valentin Couturier\n69004 Lyon",btel:"06 16 10 87 69",bmail:"bintjes@gmail.com",ladr:"Appartement 109, bâtiment C, Résidence les Roches Bleues\n32 route de Port-Vendres, 66190 Collioure",ldesc:"T1 de 25 m² avec terrasse, vue partielle sur mer et plage : séjour/cuisine avec canapé clic-clac, une chambre avec un lit 140×190, une salle de bain et des toilettes séparées",lcap:"4",lclass:"Meublé de tourisme classé 1 étoile",lenr:"",nuit:"60",taxemode:"sus",taxe:"1.15",menmode:"facture",men:"35",caution:"0",type:"acompte",pct:"20",solde:"30",harr:"16:00",hdep:"10:00",pay:"chèque ou virement bancaire",lingeprix:"25",lieu:"Lyon",linge:false,anim:false,fum:false};
+const DEF={bnom:"M. Benjamin PETIT",badr:"15 rue Valentin Couturier\n69004 Lyon",btel:"06 16 10 87 69",bmail:"bintjes@gmail.com",ladr:"Appartement 109, bâtiment C, Résidence les Roches Bleues\n32 route de Port-Vendres, 66190 Collioure",ldesc:"T1 de 25 m² avec balcon, vue partielle sur mer et plage : séjour/cuisine avec canapé clic-clac, une chambre avec un lit 140×190, une salle de bain et des toilettes séparées",lcap:"4",lclass:"Meublé de tourisme classé 1 étoile",lenr:"",nuit:"60",taxemode:"sus",taxe:"1.15",menmode:"facture",men:"35",caution:"0",type:"acompte",pct:"20",solde:"30",harr:"16:00",hdep:"10:00",pay:"chèque ou virement bancaire",lingeprix:"25",lieu:"Lyon",linge:false,anim:true,fum:false};
 const SK=Object.keys(DEF),CK=["civ","prenom","nom","adresse","email","tel","arr","dep","adultes","enfants","montant"];
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let S=Object.assign({},DEF,ld("col.settings4",Object.assign(ld("col.settings3",{}),{menmode:"facture",men:"35"}))),C=ld("col.draft2",{civ:"M.",adultes:"2",enfants:"0"}),H=ld("col.history",[]),manual=!!C.manual;
+let S=Object.assign({},DEF,ld("col.settings5",Object.assign(ld("col.settings4",ld("col.settings3",{})),{menmode:"facture",men:"35",anim:true,fum:false}))),C=ld("col.draft2",{civ:"M.",adultes:"2",enfants:"0"}),H=ld("col.history",[]),manual=!!C.manual;S.ldesc=String(S.ldesc).replace("avec terrasse","avec balcon");
 const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const or=(v,lab)=>String(v??"").trim()?esc(v).replace(/\n/g,"<br>"):`<span class="miss">${esc(lab)}</span>`;
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:0};
@@ -138,7 +138,7 @@ const pd=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return new 
 const fd=(d,w)=>d?d.toLocaleDateString("fr-FR",w?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{day:"numeric",month:"long",year:"numeric"}):"";
 const hh=t=>t?t.replace(":","h").replace(/h00$/,"h"):"";
 function fill(){for(const k of SK){const el=$("s_"+k);if(el.type==="checkbox")el.checked=!!S[k];else el.value=S[k]??""}for(const k of CK)$("c_"+k).value=C[k]??""}
-function read(){for(const k of SK){const el=$("s_"+k);S[k]=el.type==="checkbox"?el.checked:el.value}for(const k of CK)C[k]=$("c_"+k).value;C.manual=manual;sv("col.settings4",S);sv("col.draft2",C)}
+function read(){for(const k of SK){const el=$("s_"+k);S[k]=el.type==="checkbox"?el.checked:el.value}for(const k of CK)C[k]=$("c_"+k).value;C.manual=manual;sv("col.settings5",S);sv("col.draft2",C)}
 function calc(){
   const a=pd(C.arr),d=pd(C.dep),n=a&&d?Math.round((d-a)/864e5):0,ad=Math.max(0,parseInt(C.adultes)||0);
   const loyer=num(C.montant),men=S.menmode==="facture"?num(S.men):0,tx=S.taxemode==="sus"?num(S.taxe)*ad*Math.max(n,0):0,tot=loyer+men+tx;
@@ -174,9 +174,8 @@ ${acompte?`<p>L'acompte engage les deux parties. En cas d'annulation par le loca
 <h3>Conditions du séjour</h3>
 <ul>${S.menmode==="compris"?"<li>Le ménage de sortie est compris dans le prix et n'est pas négociable. Le logement doit néanmoins être rendu rangé, vaisselle faite et poubelles vidées.</li>":S.menmode==="facture"?`<li>Le ménage de fin de séjour fait l'objet d'un forfait de ${eur(num(S.men))}, obligatoire et non négociable, en sus du loyer. Le logement doit néanmoins être rendu rangé, vaisselle faite et poubelles vidées.</li>`:S.menmode==="locataire"?`<li>Le ménage de fin de séjour est à la charge du locataire.${num(S.men)?` À défaut, un forfait de ${eur(num(S.men))} lui sera facturé.`:""}</li>`:""}
 ${S.linge?"<li>Le linge de maison (draps, serviettes) est fourni.</li>":`<li>Le linge de maison (draps, serviettes) n'est pas compris dans la location.${num(S.lingeprix)?` Possibilité d'en louer sur place : ${num(S.lingeprix)} € par personne.`:""}</li>`}
-<li>Un inventaire et un état des lieux sont faits à l'arrivée et au départ. Le locataire a 24 heures après son arrivée pour signaler par écrit (SMS ou e-mail, avec photos) toute anomalie ; à défaut, le logement est réputé en bon état et l'inventaire complet.</li>
 <li>Le locataire utilise le logement de façon paisible et respecte le règlement de la résidence et la tranquillité des voisins. Il ne peut ni sous-louer ni dépasser le nombre de personnes prévu.</li>
-<li>${S.anim?"Les animaux sont acceptés.":"Les animaux ne sont pas acceptés."}${S.fum?"":" Il est interdit de fumer à l'intérieur du logement."}</li>
+<li>${S.anim?"Les animaux sont acceptés.":"Les animaux ne sont pas acceptés."}${S.fum?"":" Il est interdit de fumer à l'intérieur du logement : il est permis de fumer uniquement sur le balcon."}</li>
 <li>Le locataire est responsable des dégradations et pertes survenues pendant le séjour et s'engage à les signaler et à les rembourser sur présentation de justificatifs. Il doit être assuré pour les risques locatifs (option villégiature de son assurance habitation).</li>
 ${num(S.caution)?`<li>Un dépôt de garantie de ${eur(num(S.caution))} est remis à l'arrivée et restitué au plus tard 30 jours après le départ, déduction faite des dégradations justifiées.</li>`:""}</ul>
 <p style="margin-top:20px">Contrat établi à ${or(S.lieu,"lieu")} le ${fd(k.today)} et signé électroniquement par les deux parties.</p>
