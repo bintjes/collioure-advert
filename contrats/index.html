@@ -129,7 +129,7 @@ const DEF={bnom:"M. Benjamin PETIT",badr:"15 rue Valentin Couturier\n69004 Lyon"
 const SK=Object.keys(DEF),CK=["civ","prenom","nom","adresse","email","tel","arr","dep","adultes","enfants","montant"];
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let S=Object.assign({},DEF,ld("col.settings3",{})),C=ld("col.draft2",{civ:"M.",adultes:"2",enfants:"0"}),H=ld("col.history",[]),manual=!!C.manual;
+let S=Object.assign({},DEF,ld("col.settings4",Object.assign(ld("col.settings3",{}),{menmode:"facture",men:"35"}))),C=ld("col.draft2",{civ:"M.",adultes:"2",enfants:"0"}),H=ld("col.history",[]),manual=!!C.manual;
 const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const or=(v,lab)=>String(v??"").trim()?esc(v).replace(/\n/g,"<br>"):`<span class="miss">${esc(lab)}</span>`;
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:0};
@@ -138,7 +138,7 @@ const pd=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return new 
 const fd=(d,w)=>d?d.toLocaleDateString("fr-FR",w?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{day:"numeric",month:"long",year:"numeric"}):"";
 const hh=t=>t?t.replace(":","h").replace(/h00$/,"h"):"";
 function fill(){for(const k of SK){const el=$("s_"+k);if(el.type==="checkbox")el.checked=!!S[k];else el.value=S[k]??""}for(const k of CK)$("c_"+k).value=C[k]??""}
-function read(){for(const k of SK){const el=$("s_"+k);S[k]=el.type==="checkbox"?el.checked:el.value}for(const k of CK)C[k]=$("c_"+k).value;C.manual=manual;sv("col.settings3",S);sv("col.draft2",C)}
+function read(){for(const k of SK){const el=$("s_"+k);S[k]=el.type==="checkbox"?el.checked:el.value}for(const k of CK)C[k]=$("c_"+k).value;C.manual=manual;sv("col.settings4",S);sv("col.draft2",C)}
 function calc(){
   const a=pd(C.arr),d=pd(C.dep),n=a&&d?Math.round((d-a)/864e5):0,ad=Math.max(0,parseInt(C.adultes)||0);
   const loyer=num(C.montant),men=S.menmode==="facture"?num(S.men):0,tx=S.taxemode==="sus"?num(S.taxe)*ad*Math.max(n,0):0,tot=loyer+men+tx;
